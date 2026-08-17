@@ -1,0 +1,17 @@
+name = "h34"
+version = "0.1.0"
+keywords = ["math", "graph-theory", "erdos-934"]
+defaultTargets = ["H34"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.0"
+
+[[lean_lib]]
+name = "H34"

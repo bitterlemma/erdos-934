@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/lean/.lake/
+/lrat-check/lrat-check
+.DS_Store
+*.cnf
+*.lrat

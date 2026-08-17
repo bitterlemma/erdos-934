@@ -1,0 +1,29 @@
+diff --git a/LRATCatcher/Kernel.lean b/LRATCatcher/Kernel.lean
+index 2b3e399..c1ac167 100644
+--- a/LRATCatcher/Kernel.lean
++++ b/LRATCatcher/Kernel.lean
+@@ -251,9 +251,17 @@ theorem lratCheckerK_eq {n : Nat} (f : DefaultFormula n)
+     cases a with
+     | addEmpty id rupHints => rfl
+     | addRup id c rupHints =>
++      -- Lean 4.33: `simp only [lratChecker]` leaves the RHS phrased with the
++      -- class projection `Formula.performRupAdd`, while the LHS carries the
++      -- `DefaultFormula.performRupAdd` it was written with.  The `Formula`
++      -- instance defines the field to *be* that function, so the two sides are
++      -- definitionally equal and `rfl` closes the gap.  (Under v4.30 `simp only`
++      -- happened to land both sides in the same normal form.)
+       simp only [lratCheckerK, lratChecker, ih]
++      rfl
+     | addRat id c pivot rupHints ratHints =>
+       simp only [lratCheckerK, lratChecker, performRatAddK_eq, ih]
++      rfl
+     | del ids =>
+       simp only [lratCheckerK, lratChecker, ih]
+       rfl
+diff --git a/lean-toolchain b/lean-toolchain
+index af9e5d3..025e595 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.30.0
++leanprover/lean4:v4.33.0
